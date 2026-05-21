@@ -938,6 +938,53 @@
                     </div>
                 </div>
 
+                <!-- METEO CARD -->
+                <div class="bg-gradient-to-br from-sky-400 to-blue-600 rounded-2xl p-6 text-white card-shadow relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl"></div>
+                    <div class="absolute -left-10 -bottom-10 w-28 h-28 rounded-full bg-white/10 blur-xl"></div>
+                    
+                    <h3 class="bebas text-xl mb-3 flex items-center gap-2 relative z-10">
+                        🌤️ Météo à Redon
+                    </h3>
+                    
+                    <div id="meteo-loading" class="text-sm opacity-90 relative z-10 flex items-center gap-2">
+                        <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Chargement des prévisions...
+                    </div>
+                    
+                    <div id="meteo-content" class="hidden relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <p id="meteo-temp" class="text-4xl font-extrabold tracking-tight">--°C</p>
+                                <p id="meteo-desc" class="text-sm opacity-90 font-semibold mt-1">--</p>
+                            </div>
+                            <div id="meteo-icon" class="text-5xl">🌤️</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 pt-3 border-t border-white/20 text-xs">
+                            <div>
+                                <p class="opacity-75">Ressenti</p>
+                                <p id="meteo-feel" class="font-bold text-sm">--°C</p>
+                            </div>
+                            <div>
+                                <p class="opacity-75">Vent</p>
+                                <p id="meteo-wind" class="font-bold text-sm">-- km/h</p>
+                            </div>
+                            <div>
+                                <p class="opacity-75">Humidité</p>
+                                <p id="meteo-humidity" class="font-bold text-sm">--%</p>
+                            </div>
+                            <div>
+                                <p class="opacity-75">Pluie</p>
+                                <p id="meteo-rain" class="font-bold text-sm">-- mm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="bg-blue-athle rounded-2xl p-6 text-white card-shadow">
                     <h3 class="bebas text-xl mb-3">📍 Infos Lieux</h3>
                     <div class="text-[11px] space-y-3 opacity-90">
@@ -1104,6 +1151,74 @@
             });
             updateProgress();
         }
+
+        // FETCH WEATHER FOR REDON (lat: 47.6522, lon: -2.0836)
+        async function fetchMeteo() {
+            const latitude = 47.6522;
+            const longitude = -2.0836;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation&timezone=Europe/Paris`;
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error("Erreur réseau");
+                const data = await response.json();
+                
+                if (data && data.current) {
+                    const current = data.current;
+                    const temp = Math.round(current.temperature_2m);
+                    const feel = Math.round(current.apparent_temperature);
+                    const humidity = Math.round(current.relative_humidity_2m);
+                    const wind = Math.round(current.wind_speed_10m);
+                    const precipitation = current.precipitation;
+                    const code = current.weather_code;
+
+                    // Weather code translation (WMO codes)
+                    let desc = "Nuageux";
+                    let icon = "☁️";
+
+                    if (code === 0) { desc = "Ciel dégagé"; icon = "☀️"; }
+                    else if (code === 1) { desc = "Plutôt ensoleillé"; icon = "🌤️"; }
+                    else if (code === 2) { desc = "Partiellement nuageux"; icon = "⛅"; }
+                    else if (code === 3) { desc = "Nuageux"; icon = "☁️"; }
+                    else if (code >= 45 && code <= 48) { desc = "Brouillard"; icon = "🌫️"; }
+                    else if (code >= 51 && code <= 55) { desc = "Bruine"; icon = "🌧️"; }
+                    else if (code >= 61 && code <= 65) { desc = "Pluie"; icon = "🌧️"; }
+                    else if (code >= 71 && code <= 77) { desc = "Neige"; icon = "❄️"; }
+                    else if (code >= 80 && code <= 82) { desc = "Averses de pluie"; icon = "🌦️"; }
+                    else if (code >= 95 && code <= 99) { desc = "Orageux"; icon = "⛈️"; }
+
+                    // Update DOM
+                    const tempEl = document.getElementById('meteo-temp');
+                    const feelEl = document.getElementById('meteo-feel');
+                    const descEl = document.getElementById('meteo-desc');
+                    const iconEl = document.getElementById('meteo-icon');
+                    const windEl = document.getElementById('meteo-wind');
+                    const humidityEl = document.getElementById('meteo-humidity');
+                    const rainEl = document.getElementById('meteo-rain');
+
+                    if (tempEl) tempEl.innerText = `${temp}°C`;
+                    if (feelEl) feelEl.innerText = `${feel}°C`;
+                    if (descEl) descEl.innerText = desc;
+                    if (iconEl) iconEl.innerText = icon;
+                    if (windEl) windEl.innerText = `${wind} km/h`;
+                    if (humidityEl) humidityEl.innerText = `${humidity}%`;
+                    if (rainEl) rainEl.innerText = `${precipitation} mm`;
+
+                    const loadingEl = document.getElementById('meteo-loading');
+                    const contentEl = document.getElementById('meteo-content');
+                    if (loadingEl) loadingEl.classList.add('hidden');
+                    if (contentEl) contentEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error("Impossible de récupérer la météo :", err);
+                const loadingEl = document.getElementById('meteo-loading');
+                if (loadingEl) {
+                    loadingEl.innerHTML = "<span class='text-red-200'>⚠️ Données indisponibles</span>";
+                }
+            }
+        }
+
+        fetchMeteo();
     </script>
 </body>
 </html>
