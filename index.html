@@ -77,6 +77,49 @@
             
             <!-- LEFT COLUMN: PLANNING -->
             <div class="md:col-span-2">
+                <!-- FILTER BAR -->
+                <div id="filter-bar" class="hidden mb-6 bg-white p-4 rounded-xl border border-slate-100 card-shadow space-y-4">
+                    <!-- Type Filter -->
+                    <div class="flex flex-col gap-1.5">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Type d'épreuve</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setTypeFilter('all')" class="type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-athle text-white border border-blue-athle hover:bg-blue-100 hover:text-blue-600 transition-all">Tout</button>
+                            <button onclick="setTypeFilter('track')" class="type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-all">🏃‍♂️ Courses & Haies</button>
+                            <button onclick="setTypeFilter('jump')" class="type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-all">🪜 Sauts</button>
+                            <button onclick="setTypeFilter('throw')" class="type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-all">🥏 Lancers</button>
+                            <button onclick="setTypeFilter('info')" class="type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-all">🚐 Infos / Logistique</button>
+                        </div>
+                    </div>
+                    <!-- Athlete Filter -->
+                    <div class="flex flex-col gap-1.5">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Filtrer par athlète</span>
+                        <div class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-thin scrollbar-thumb-slate-200">
+                            <button onclick="setAthleteFilter('all')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-athle text-white border border-blue-athle whitespace-nowrap hover:bg-blue-100 hover:text-blue-600 transition-all">Tous</button>
+                            <button onclick="setAthleteFilter('clemence')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Clémence</button>
+                            <button onclick="setAthleteFilter('damien')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Damien</button>
+                            <button onclick="setAthleteFilter('isais')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Isaïs</button>
+                            <button onclick="setAthleteFilter('liam')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Liam</button>
+                            <button onclick="setAthleteFilter('lucasb')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Lucas B</button>
+                            <button onclick="setAthleteFilter('chloe')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Chloé</button>
+                            <button onclick="setAthleteFilter('celia')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Célia</button>
+                            <button onclick="setAthleteFilter('lucie')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Lucie</button>
+                            <button onclick="setAthleteFilter('benjamin')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Benjamin</button>
+                            <button onclick="setAthleteFilter('maelys')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Maëlys</button>
+                            <button onclick="setAthleteFilter('florent')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Florent</button>
+                            <button onclick="setAthleteFilter('simeon')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Siméon</button>
+                            <button onclick="setAthleteFilter('lucasl')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Lucas L</button>
+                            <button onclick="setAthleteFilter('mathilde')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Mathilde</button>
+                            <button onclick="setAthleteFilter('martin')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Martin</button>
+                            <button onclick="setAthleteFilter('justin')" class="athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all">Justin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="no-events-msg" class="hidden text-center py-8 bg-white rounded-xl border border-slate-100 card-shadow mb-6">
+                    <p class="text-slate-500 font-medium">Aucune épreuve ne correspond à vos filtres.</p>
+                    <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-blue-athle hover:underline">Réinitialiser les filtres</button>
+                </div>
+
                 <!-- VENDREDI -->
                 <div id="content-ven" class="space-y-4 tab-content">
                     <div class="relative pl-8 border-l-2 border-blue-100 space-y-6">
@@ -111,35 +154,406 @@
                 <!-- SAMEDI -->
                 <div id="content-sam" class="space-y-4 tab-content hidden">
                     <div class="relative pl-8 border-l-2 border-yellow-100 space-y-6">
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-yellow-400 border-4 border-white"></span>
-                            <div class="bg-white p-4 rounded-xl border border-yellow-100 card-shadow">
-                                <span class="text-xs font-bold bg-yellow-50 text-yellow-700 px-2 py-1 rounded-md mb-2 inline-block">09:00</span>
-                                <h4 class="font-bold text-slate-800">Trajet vers Redon</h4>
-                                <p class="text-sm text-slate-500">Départ de Nantes (env. 1h de route).</p>
+                        <!-- Trajet -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-yellow-400 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-yellow-50 text-yellow-700 px-2 py-1 rounded-md">09:00</span>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Logistique</span>
+                                </div>
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">🚐 Trajet vers Redon</h4>
+                                <p class="text-sm text-slate-500 mt-1">Départ de Nantes (env. 1h de route).</p>
                             </div>
                         </div>
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-yellow-500 border-4 border-white shadow-sm pulse"></span>
-                            <div class="bg-amber-50 p-4 rounded-xl border border-yellow-200 shadow-md">
-                                <span class="text-xs font-bold bg-yellow-400 text-white px-2 py-1 rounded-md mb-2 inline-block">10:30</span>
-                                <h4 class="font-bold text-amber-900">⚠️ Réunion Nina</h4>
-                                <p class="text-sm text-amber-800 font-semibold italic">Réunion technique des jeunes juges.</p>
+
+                        <!-- Réunion Nina -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-yellow-500 border-4 border-white shadow-sm pulse"></span>
+                            <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-200/60 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-1 rounded-md">10:30</span>
+                                    <span class="text-[10px] uppercase font-bold text-amber-600">Jury / Nina</span>
+                                </div>
+                                <h4 class="font-bold text-amber-900 flex items-center gap-2">⚠️ Réunion Nina</h4>
+                                <p class="text-sm text-amber-800/80 mt-1">Réunion technique des jeunes juges.</p>
                             </div>
                         </div>
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-slate-300 border-4 border-white"></span>
-                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow">
-                                <span class="text-xs font-bold bg-slate-50 text-slate-600 px-2 py-1 rounded-md mb-2 inline-block">12:00</span>
-                                <h4 class="font-bold text-slate-800">Début de compétition</h4>
-                                <p class="text-sm text-slate-500">Stade Municipal de Redon. Déjeuner à la buvette (compte club).</p>
+
+                        <!-- Début Compétition -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-slate-50 text-slate-700 px-2 py-1 rounded-md">12:00</span>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Compétition</span>
+                                </div>
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">🏟️ Début de compétition</h4>
+                                <p class="text-sm text-slate-500 mt-1">Stade Municipal de Redon. Déjeuner à la buvette (compte club).</p>
                             </div>
                         </div>
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white shadow-sm"></span>
-                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 shadow-md">
-                                <span class="text-xs font-bold bg-emerald-500 text-white px-2 py-1 rounded-md mb-2 inline-block">20:00</span>
-                                <h4 class="font-bold text-emerald-900">Dîner de l'Équipe</h4>
+
+                        <!-- Perche MIM Damien -->
+                        <div class="relative schedule-card" data-athletes="damien" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">12:00</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Perche MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Damien</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=6d31c2a0-88ba-4258-b8d3-0ebf7fea93a0" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Triple MIM Benjamin -->
+                        <div class="relative schedule-card" data-athletes="benjamin" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">12:00</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Triple MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Benjamin</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=b649cef5-037c-4400-ae9b-3c9d0acdf659" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hauteur MIM Lucas B -->
+                        <div class="relative schedule-card" data-athletes="lucasb" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">12:15</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Hauteur MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Lucas B</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=cf54c5ed-b3b5-40a6-ad91-c2b33a968ba7" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Poids MIF Maëlys -->
+                        <div class="relative schedule-card" data-athletes="maelys" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">12:30</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Poids MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Maëlys</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=fec22c9c-86a9-4715-a4d1-2bbca28715dc" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Marteau MIM Florent -->
+                        <div class="relative schedule-card" data-athletes="florent" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">13:20</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Marteau MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Florent</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=1d37487e-b2c2-4f8e-b80a-160adc6613a6" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Longueur MIM Liam -->
+                        <div class="relative schedule-card" data-athletes="liam" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">13:30</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Longueur MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Liam</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=b604db15-43e1-437f-a628-0165234e7653" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hauteur MIF Isaïs -->
+                        <div class="relative schedule-card" data-athletes="isais" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">14:15</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Hauteur MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Isaïs</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=765dcffe-646b-4ed6-a8ad-6235c7f9bf0f" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Javelot MIM Damien -->
+                        <div class="relative schedule-card" data-athletes="damien" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">14:30</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Javelot MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Damien</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=682c1a96-df6d-4a52-8ec5-fece756b8047" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Disque MIM Lucas B -->
+                        <div class="relative schedule-card" data-athletes="lucasb" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">14:35</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Disque MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Lucas B</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=82bf939a-4ed3-4c98-94d9-115a8913cc09" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Triple MIF Clémence -->
+                        <div class="relative schedule-card" data-athletes="clemence" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">15:00</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Triple MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Clémence</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=bcf3aa5b-aa3b-4fd2-afa1-c91d0feef55f" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Perche MIF Chloé -->
+                        <div class="relative schedule-card" data-athletes="chloe" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">15:45</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Perche MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Chloé</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=86770c08-d08e-4dfe-8843-c6312f09452e" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Marteau MIF Célia -->
+                        <div class="relative schedule-card" data-athletes="celia" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">15:50</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Marteau MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Célia</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=d264cf6d-15d6-4c02-87ff-c0c4e9e1f23a" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Poids MIM Liam -->
+                        <div class="relative schedule-card" data-athletes="liam" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">16:45</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Poids MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Liam</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=f6ed744a-3688-4a8a-a7a4-601c132d9334" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Longueur MIF Isaïs -->
+                        <div class="relative schedule-card" data-athletes="isais" data-type="jump">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">17:45</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-mono">🪜 Saut</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Longueur MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Isaïs</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=732fabf9-a0bc-4974-9956-e3ae4d221edd" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Javelot MIF Chloé -->
+                        <div class="relative schedule-card" data-athletes="chloe" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">18:00</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Javelot MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Chloé</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=7f8cee41-ddb1-4973-b97b-bbf55a6a0324" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Disque MIF Célia -->
+                        <div class="relative schedule-card" data-athletes="celia" data-type="throw">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">18:45</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono">🥏 Lancer</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Disque MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Célia</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=e69e09ef-f69e-49dd-a5ad-419f3ccfb8a6" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dîner -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 shadow-md hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-emerald-500 text-white px-2 py-1 rounded-md">20:00</span>
+                                    <span class="text-[10px] uppercase font-bold text-emerald-600">Dîner</span>
+                                </div>
+                                <h4 class="font-bold text-emerald-900 flex items-center gap-2">🍽️ Dîner de l'Équipe</h4>
                                 <p class="text-sm text-emerald-800 font-bold">Repas pris en charge par le club.</p>
                                 <p class="text-xs text-slate-500 mt-1 italic">Nuit au Lycée ISSAT de Redon.</p>
                             </div>
@@ -150,35 +564,340 @@
                 <!-- DIMANCHE -->
                 <div id="content-dim" class="space-y-4 tab-content hidden">
                     <div class="relative pl-8 border-l-2 border-orange-100 space-y-6">
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-slate-300 border-4 border-white"></span>
-                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow">
-                                <span class="text-xs font-bold bg-slate-50 text-slate-600 px-2 py-1 rounded-md mb-2 inline-block">09:30</span>
-                                <h4 class="font-bold text-slate-800">2nd Journée de compétition  </h4>
-                                <p class="text-sm text-slate-500">Reprise des épreuves au stade.</p>
+                        <!-- Reprise -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-slate-50 text-slate-700 px-2 py-1 rounded-md">09:30</span>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Compétition</span>
+                                </div>
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">🥈 2nd Journée de compétition</h4>
+                                <p class="text-sm text-slate-500 mt-1">Reprise des épreuves au stade.</p>
                             </div>
                         </div>
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-orange-500 border-4 border-white shadow-sm"></span>
-                            <div class="bg-orange-50 p-4 rounded-xl border border-orange-200 shadow-md">
-                                <span class="text-xs font-bold bg-orange-600 text-white px-2 py-1 rounded-md mb-2 inline-block">14:15</span>
-                                <h4 class="font-bold text-orange-900 uppercase tracking-tight">🚨 Compo Relais</h4>
+
+                        <!-- Marche MIM Siméon -->
+                        <div class="relative schedule-card" data-athletes="simeon" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">10:45</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Marche MIM (3000m)</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Siméon</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=77456d0f-95f1-4f06-9db9-2b66eb8c5400" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 120m MIF Isaïs -->
+                        <div class="relative schedule-card" data-athletes="isais" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">11:18</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">120m MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Isaïs</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=5db16e4f-f000-4c59-994e-ed0b2cb96ff1" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 120m MIM Lucas L -->
+                        <div class="relative schedule-card" data-athletes="lucasl" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">11:44</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">120m MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Lucas L</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=8d759018-e707-4db6-97fc-e647e05e82f3" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 80m MIF Mathilde -->
+                        <div class="relative schedule-card" data-athletes="mathilde" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">12:07</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">80m MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Mathilde</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=20af41f4-498f-4f79-b3ef-edab94063994" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 80m MIM Liam -->
+                        <div class="relative schedule-card" data-athletes="liam" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">12:20</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">80m MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Liam</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=de623c8e-1453-471d-bb5a-0db9402e7c0d" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 200m haies MIF Clémence -->
+                        <div class="relative schedule-card" data-athletes="clemence" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">12:51</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">200m Haies MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Clémence</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=f4fa75b1-c320-4b47-b277-30b5d670eb7b" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 200m haies MIM Lucas B -->
+                        <div class="relative schedule-card" data-athletes="lucasb" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">13:08</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">200m Haies MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Lucas B</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=eeac824d-a296-4f6b-af62-d80fe96f7908" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 80m haies MIF Lucie -->
+                        <div class="relative schedule-card" data-athletes="lucie" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">13:38</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">80m Haies MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Lucie</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=77f0eb5d-03c2-4441-b930-eb09c56424e9" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 100m haies MIM Damien -->
+                        <div class="relative schedule-card" data-athletes="damien" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">14:05</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">100m Haies MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Damien</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=4df1aa66-961e-4ab7-a8f6-7b465f44e573" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compo Relais -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-orange-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-orange-50 p-4 rounded-xl border border-orange-200 shadow-md hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-orange-600 text-white px-2 py-1 rounded-md">14:15</span>
+                                    <span class="text-[10px] uppercase font-bold text-orange-600">Relais</span>
+                                </div>
+                                <h4 class="font-bold text-orange-900 flex items-center gap-2">🚨 Compo Relais</h4>
                                 <p class="text-sm text-orange-800 font-bold italic underline">Heure limite impérative dépôt relais.</p>
                             </div>
                         </div>
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-orange-600 border-4 border-white"></span>
-                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow">
-                                <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded-md mb-2 inline-block">15:40</span>
-                                <h4 class="font-bold text-slate-800">4 x 60m MIXTE</h4>
+
+                        <!-- 1000m MIF Lucie -->
+                        <div class="relative schedule-card" data-athletes="lucie" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">14:50</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">1000m MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Lucie</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=c4344911-2dee-43c5-ab72-ae5253638210" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1000m MIM Martin -->
+                        <div class="relative schedule-card" data-athletes="martin" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">15:05</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">1000m MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Martin</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=db5e8fc0-3426-44af-9d49-146db8769c54" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2000m MIF Clémence -->
+                        <div class="relative schedule-card" data-athletes="clemence" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded-md">15:25</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded">MIF</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">2000m MIF</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Clémence</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=6dcd2201-48c4-44af-b777-ebc8de4028cd" target="_blank" class="flex items-center gap-1 text-xs font-bold text-pink-600 hover:text-pink-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4x60m mixte -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-orange-600 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded-md">15:40</span>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Relais</span>
+                                </div>
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">🏃‍♂️ 4 x 60m MIXTE</h4>
                                 <p class="text-sm text-slate-500 font-semibold italic">L'épreuve phare !</p>
                             </div>
                         </div>
-                        <div class="relative">
-                            <span class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-blue-athle border-4 border-white shadow-md"></span>
-                            <div class="bg-slate-900 p-4 rounded-xl text-white shadow-xl">
-                                <span class="text-xs font-bold bg-blue-athle text-white px-2 py-1 rounded-md mb-2 inline-block">Fin de journée</span>
-                                <h4 class="font-bold">Départ de Redon</h4>
+
+                        <!-- 2000m MIM Justin -->
+                        <div class="relative schedule-card" data-athletes="justin" data-type="track">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></span>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 card-shadow hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-md">15:55</span>
+                                    <div class="flex gap-1.5">
+                                        <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">MIM</span>
+                                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono">🏃‍♂️ Course</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-800">2000m MIM</h4>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm font-semibold text-slate-600">👤 Justin</span>
+                                    <a href="https://www.athle.fr/bases/liste.aspx?frmbase=directs&frmmode=1&frmcompetition=314957&frmepreuve=039f1db2-5ac4-41b7-b5b0-bd93033d0679" target="_blank" class="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">
+                                        Live 🔴
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Départ -->
+                        <div class="relative schedule-card" data-athletes="" data-type="info">
+                            <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-blue-athle border-4 border-white shadow-md"></span>
+                            <div class="bg-slate-900 p-4 rounded-xl text-white shadow-xl hover:-translate-y-0.5 transition-transform duration-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold bg-blue-athle text-white px-2 py-1 rounded-md">Fin de journée</span>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Retour</span>
+                                </div>
+                                <h4 class="font-bold">🚐 Départ de Redon</h4>
                                 <p class="text-sm text-slate-300">Trajet de retour pour Toulouse.</p>
                             </div>
                         </div>
@@ -241,8 +960,14 @@
     </main>
 
     <script>
+        // FILTERS STATE
+        let activeTypeFilter = 'all';
+        let activeAthleteFilter = 'all';
+        let currentDay = 'ven';
+
         // NAVIGATION TABS
         function showTab(day) {
+            currentDay = day;
             document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
             document.getElementById('content-' + day).classList.remove('hidden');
             
@@ -253,6 +978,87 @@
             const activeBtn = document.getElementById('tab-' + day);
             activeBtn.classList.add('tab-active', 'text-blue-athle');
             activeBtn.classList.remove('text-slate-400');
+
+            // Hide/Show filters based on the day
+            const filterBar = document.getElementById('filter-bar');
+            if (day === 'ven') {
+                filterBar.classList.add('hidden');
+                document.getElementById('no-events-msg').classList.add('hidden');
+            } else {
+                filterBar.classList.remove('hidden');
+                applyFilters();
+            }
+        }
+
+        // SET FILTERS
+        function setTypeFilter(type) {
+            activeTypeFilter = type;
+            
+            // Update button styles
+            document.querySelectorAll('.type-pill').forEach(btn => {
+                const onclickAttr = btn.getAttribute('onclick');
+                if (onclickAttr && onclickAttr.includes(`'${type}'`)) {
+                    btn.className = "type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-athle text-white border border-blue-athle transition-all";
+                } else {
+                    btn.className = "type-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-all";
+                }
+            });
+            
+            applyFilters();
+        }
+
+        // SET ATHLETE FILTER
+        function setAthleteFilter(athlete) {
+            activeAthleteFilter = athlete;
+            
+            // Update button styles
+            document.querySelectorAll('.athlete-pill').forEach(btn => {
+                const onclickAttr = btn.getAttribute('onclick');
+                if (onclickAttr && onclickAttr.includes(`'${athlete}'`)) {
+                    btn.className = "athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-athle text-white border border-blue-athle whitespace-nowrap transition-all";
+                } else {
+                    btn.className = "athlete-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap hover:bg-slate-200 transition-all";
+                }
+            });
+            
+            applyFilters();
+        }
+
+        function resetFilters() {
+            setTypeFilter('all');
+            setAthleteFilter('all');
+        }
+
+        function applyFilters() {
+            if (currentDay === 'ven') return;
+
+            const cards = document.querySelectorAll(`#content-${currentDay} .schedule-card`);
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardType = card.getAttribute('data-type');
+                const cardAthletes = card.getAttribute('data-athletes');
+
+                // Determine matches
+                const matchesType = (activeTypeFilter === 'all' || cardType === activeTypeFilter);
+                const matchesAthlete = (activeAthleteFilter === 'all' || 
+                    (cardAthletes && cardAthletes.split(',').includes(activeAthleteFilter)));
+
+                if (matchesType && matchesAthlete) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Handle "no events matching" placeholder
+            const noEventsMsg = document.getElementById('no-events-msg');
+            if (visibleCount === 0) {
+                noEventsMsg.classList.remove('hidden');
+            } else {
+                noEventsMsg.classList.add('hidden');
+            }
         }
 
         // COUNTDOWN
@@ -266,8 +1072,10 @@
             const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const secs = Math.floor((diff % (1000 * 60)) / 1000);
             
-            document.getElementById('timer').innerText = 
-                `${days}j ${hours}h ${mins}m ${secs}s`;
+            const timerEl = document.getElementById('timer');
+            if (timerEl) {
+                timerEl.innerText = `${days}j ${hours}h ${mins}m ${secs}s`;
+            }
         }, 1000);
 
         // CHECKLIST & PROGRESS
@@ -275,8 +1083,11 @@
         const updateProgress = () => {
             const checked = Array.from(checks).filter(c => c.checked).length;
             const percent = Math.round((checked / checks.length) * 100);
-            document.getElementById('progress-bar').style.width = percent + '%';
-            document.getElementById('progress-text').innerText = percent + '%';
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            if (progressBar) progressBar.style.width = percent + '%';
+            if (progressText) progressText.innerText = percent + '%';
             
             // Save state
             const state = Array.from(checks).map(c => c.checked);
@@ -287,8 +1098,10 @@
 
         // Load state
         const savedState = JSON.parse(localStorage.getItem('redon_checklist'));
-        if(savedState) {
-            checks.forEach((c, i) => c.checked = savedState[i]);
+        if (savedState) {
+            checks.forEach((c, i) => {
+                if (savedState[i] !== undefined) c.checked = savedState[i];
+            });
             updateProgress();
         }
     </script>
